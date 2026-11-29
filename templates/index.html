@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>BoloDukaan — Voice Shopkeeper</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M3 9l1-5h16l1 5M4 9v11a1 1 0 001 1h14a1 1 0 001-1V9M9 21V13h6v8" />
+            </svg>
+          </div>
+          <div>
+            <p class="shop-name">BoloDukaan</p>
+            <p id="greeting" class="greeting">Smart voice ledger</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <select id="language" class="lang-pill" aria-label="Voice language">
+            <option value="en-IN">English</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="ml-IN">മലയാളം</option>
+            <option value="kn-IN">ಕನ್ನಡ</option>
+          </select>
+          <button
+            id="sound"
+            class="icon-button"
+            type="button"
+            aria-label="Toggle voice reply"
+            title="Toggle voice replies"
+          >
+            🔊
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Persistent Hero Summary -->
+        <section class="hero" aria-label="Today's summary">
+          <div class="hero-top">
+            <div>
+              <p class="hero-label">Today’s sales</p>
+              <strong id="sales-total">₹0.00</strong>
+            </div>
+            <span class="hero-badge" id="hero-count">0 sales</span>
+          </div>
+          <div class="hero-row">
+            <span id="hero-net">₹0.00 net</span>
+            <span id="hero-udhaar">₹0.00 udhaar due</span>
+          </div>
+        </section>
+
+        <!-- TAB: HOME -->
+        <section class="tab-panel active" data-panel="home">
+          <section class="voice-panel">
+            <div class="voice-head">
+              <span class="status-pill">
+                <span class="live-dot" id="live-dot"></span>
+                <b id="voice-status">Ready to listen</b>
+              </span>
+              <span class="voice-tip">Auto-stops when you finish</span>
+            </div>
+
+            <button
+              id="mic"
+              class="mic"
+              type="button"
+              aria-label="Start voice input"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="22" />
+              </svg>
+            </button>
+            <p class="voice-hint">
+              Tap the mic and speak naturally, or type a command below.
+            </p>
+
+            <div class="input-group">
+              <textarea
+                id="command"
+                rows="2"
+                placeholder="Try: “Sell 2 kg rice” or “Add ₹200 udhaar to Adil”"
+              ></textarea>
+              <button id="interpret" class="review" type="button">
+                Review
+              </button>
+            </div>
+          </section>
+
+          <section id="reply" class="assistant-message" aria-live="polite">
+            I’m ready. Tap the mic and tell me what happened in the shop.
+          </section>
+
+          <section id="confirmation" class="confirm-card" hidden>
+            <p class="eyebrow">REVIEW BEFORE SAVING</p>
+            <p id="confirmation-text" class="confirm-summary"></p>
+            <div id="sale-choice" class="confirm-actions" hidden>
+              <button id="cash" type="button" class="btn-primary">
+                💵 Cash sale
+              </button>
+              <button id="udhaar" type="button" class="btn-amber">
+                📒 Udhaar sale
+              </button>
+            </div>
+            <div id="udhaar-customer-box" class="udhaar-picker" hidden>
+              <p class="picker-label">Select customer or add a new name</p>
+              <div id="udhaar-customer-list" class="customer-chips"></div>
+              <input
+                id="udhaar-customer-name"
+                type="text"
+                placeholder="Customer name (existing or new)"
+                autocomplete="off"
+              />
+              <div class="confirm-actions">
+                <button id="back-sale-choice" type="button" class="btn-ghost">
+                  Back
+                </button>
+                <button id="confirm-udhaar" type="button" class="btn-primary">
+                  Save Udhaar
+                </button>
+              </div>
+            </div>
+            <div id="standard-choice" class="confirm-actions">
+              <button id="cancel" type="button" class="btn-ghost">Edit</button>
+              <button id="confirm" type="button" class="btn-primary">
+                Confirm &amp; save
+              </button>
+            </div>
+          </section>
+
+          <section class="quick" aria-label="Quick commands">
+            <button type="button" data-command="sell 2 milk">
+              <span class="q-icon">🥛</span>
+              <span>Quick sale</span>
+            </button>
+            <button type="button" data-command="Add ₹200 udhaar to Adil">
+              <span class="q-icon">📒</span>
+              <span>Udhaar</span>
+            </button>
+            <button type="button" data-command="Adil paid ₹50">
+              <span class="q-icon">✓</span>
+              <span>Payment</span>
+            </button>
+            <button type="button" data-command="Add 20 kg rice to stock">
+              <span class="q-icon">＋</span>
+              <span>Add stock</span>
+            </button>
+          </section>
+
+          <section class="section-heading">
+            <h2>At a glance</h2>
+            <button type="button" class="link-btn" data-go-tab="reports">
+              Full report →
+            </button>
+          </section>
+          <section class="metric-grid" id="metrics"></section>
+
+          <section class="section-heading">
+            <h2>Udhaar accounts</h2>
+            <button type="button" class="link-btn" data-go-tab="sales">
+              Manage →
+            </button>
+          </section>
+          <section id="customers" class="customers card"></section>
+
+          <section class="section-heading">
+            <h2>Recent activity</h2>
+            <button type="button" class="link-btn" data-go-tab="sales">
+              See all →
+            </button>
+          </section>
+          <section id="history" class="activity card"></section>
+
+          <section class="section-heading">
+            <h2>Stock to watch</h2>
+            <span id="stock-caption" class="pill-caption"></span>
+          </section>
+          <section id="inventory" class="stock card"></section>
+        </section>
+
+        <!-- TAB: SALES & UDHAAR -->
+        <section class="tab-panel" data-panel="sales" hidden>
+          <div class="section-heading">
+            <h2>Udhaar customers</h2>
+            <span class="pill-caption" id="udhaar-count">0 active</span>
+          </div>
+          <section id="customers-full" class="customers card"></section>
+
+          <div class="section-heading">
+            <h2>Transaction history</h2>
+            <div class="filter-pills" id="tx-filters">
+              <button type="button" class="chip active" data-filter="all">All</button>
+              <button type="button" class="chip" data-filter="sale">Sales</button>
+              <button type="button" class="chip" data-filter="credit">Udhaar</button>
+              <button type="button" class="chip" data-filter="payment">Paid</button>
+              <button type="button" class="chip" data-filter="expense">Expense</button>
+            </div>
+          </div>
+          <section id="history-full" class="activity card"></section>
+        </section>
+
+        <!-- TAB: STOCK -->
+        <section class="tab-panel" data-panel="stock" hidden>
+          <div class="section-heading">
+            <h2>Inventory</h2>
+            <span class="pill-caption" id="stock-total-caption"></span>
+          </div>
+          <input
+            id="stock-search"
+            class="search-input"
+            type="search"
+            placeholder="Search items (rice, milk, oil…)"
+          />
+          <section id="inventory-full" class="stock card"></section>
+        </section>
+
+        <!-- TAB: REPORTS -->
+        <section class="tab-panel" data-panel="reports" hidden>
+          <div class="section-heading">
+            <h2>Daily business report</h2>
+            <button type="button" class="link-btn" id="speak-report">
+              🔊 Speak summary
+            </button>
+          </div>
+          <section id="report-summary" class="report-cards"></section>
+
+          <div class="section-heading">
+            <h2>Low stock alerts</h2>
+            <span class="pill-caption">5 or fewer</span>
+          </div>
+          <section id="low-stock-list" class="stock card"></section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary navigation">
+        <button type="button" class="selected" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" />
+          </svg>
+          <span>Home</span>
+        </button>
+        <button type="button" data-tab="sales">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" />
+          </svg>
+          <span>Ledger</span>
+        </button>
+        <button type="button" data-tab="stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+            <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+          </svg>
+          <span>Stock</span>
+        </button>
+        <button type="button" data-tab="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 20V10M12 20V4M6 20v-6" />
+          </svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

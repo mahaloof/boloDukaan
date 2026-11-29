@@ -1,0 +1,16 @@
+services:
+  bolodukaan:
+    build: .
+    ports:
+      - "8787:5000"
+    environment:
+      DATABASE_PATH: /data/bolodukaan.db
+      PORT: 5000
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-flash-lite-latest}
+      GEMINI_TRANSCRIBE_MODEL: ${GEMINI_TRANSCRIBE_MODEL:-gemini-3.5-transcribe}
+      GEMINI_TTS_MODEL: ${GEMINI_TTS_MODEL:-gemini-3.8-flash-lite-tts}
+    volumes:
+      - bolodukaan_data:/data
+volumes:
+  bolodukaan_data:
